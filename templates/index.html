@@ -3,552 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASL Sign Language Recognizer</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0D1117;
-            color: #E6EDF3;
-            min-height: 100vh;
-        }
-
-        /* Header */
-        .header {
-            background: #161B22;
-            padding: 20px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #30363D;
-        }
-
-        .header h1 {
-            color: #58A6FF;
-            font-size: 24px;
-        }
-
-        .header .info {
-            color: #8B949E;
-            font-size: 14px;
-        }
-
-        /* Main Layout */
-        .main {
-            display: grid;
-            grid-template-columns: 1fr 380px;
-            gap: 20px;
-            padding: 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        /* Cards */
-        .card {
-            background: #161B22;
-            border: 1px solid #30363D;
-            border-radius: 12px;
-            padding: 20px;
-        }
-
-        .card-title {
-            font-size: 12px;
-            font-weight: bold;
-            color: #58A6FF;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-        }
-
-        /* Left Panel */
-        .video-container {
-            position: relative;
-            background: #0D1117;
-            border-radius: 10px;
-            overflow: hidden;
-            min-height: 450px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .video-container img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .video-placeholder {
-            color: #8B949E;
-            text-align: center;
-            font-size: 16px;
-        }
-
-        .controls {
-            display: flex;
-            gap: 12px;
-            margin-top: 15px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-green {
-            background: #3FB950;
-            color: white;
-        }
-
-        .btn-green:hover {
-            background: #2ea043;
-        }
-
-        .btn-blue {
-            background: #58A6FF;
-            color: white;
-        }
-
-        .btn-blue:hover {
-            background: #79c0ff;
-        }
-
-        .btn-red {
-            background: #F85149;
-            color: white;
-        }
-
-        .btn-red:hover {
-            background: #da3633;
-        }
-
-        .btn-gray {
-            background: #21262D;
-            color: #E6EDF3;
-            border: 1px solid #30363D;
-        }
-
-        .btn-gray:hover {
-            background: #30363D;
-        }
-
-        /* Upload area */
-        .upload-area {
-            border: 2px dashed #30363D;
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-            margin-top: 15px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .upload-area:hover {
-            border-color: #58A6FF;
-            background: #161B22;
-        }
-
-        .upload-area input {
-            display: none;
-        }
-
-        .upload-icon {
-            font-size: 40px;
-            margin-bottom: 10px;
-        }
-
-        /* Prediction Display */
-        .prediction-card {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .predicted-letter {
-            font-size: 80px;
-            font-weight: bold;
-            color: #58A6FF;
-            line-height: 1;
-        }
-
-        .confidence-bar {
-            width: 100%;
-            height: 10px;
-            background: #21262D;
-            border-radius: 5px;
-            margin: 15px 0 10px;
-            overflow: hidden;
-        }
-
-        .confidence-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #3FB950, #58A6FF);
-            border-radius: 5px;
-            transition: width 0.3s;
-        }
-
-        .confidence-text {
-            color: #D29922;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-
-        .reference-card {
-            background: #1C2128;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-
-        .reference-card .label {
-            color: #D29922;
-            font-size: 11px;
-            font-weight: bold;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .reference-card .description {
-            color: #8B949E;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        /* Word Builder */
-        .word-builder {
-            background: #0D1117;
-            border: 1px solid #30363D;
-            border-radius: 8px;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .word-label {
-            color: #8B949E;
-            font-size: 13px;
-        }
-
-        .word-text {
-            font-size: 24px;
-            font-weight: bold;
-            color: #58A6FF;
-            min-width: 200px;
-            text-align: center;
-        }
-
-        /* Class List */
-        .class-list {
-            max-height: 200px;
-            overflow-y: auto;
-            padding-right: 5px;
-        }
-
-        .class-list::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .class-list::-webkit-scrollbar-thumb {
-            background: #30363D;
-            border-radius: 4px;
-        }
-
-        .class-item {
-            padding: 5px 10px;
-            font-size: 12px;
-            color: #58A6FF;
-            border-radius: 4px;
-        }
-
-        .class-item.alt {
-            color: #8B949E;
-        }
-
-        /* Tabs */
-        .tabs {
-            display: flex;
-            gap: 5px;
-            margin-bottom: 15px;
-        }
-
-        .tab {
-            padding: 8px 16px;
-            background: #21262D;
-            border: none;
-            border-radius: 6px;
-            color: #8B949E;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        .tab.active {
-            background: #58A6FF;
-            color: white;
-        }
-
-        /* Spinner */
-        .spinner {
-            display: none;
-            width: 40px;
-            height: 40px;
-            border: 4px solid #30363D;
-            border-top: 4px solid #58A6FF;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 20px;
-            color: #8B949E;
-            font-size: 12px;
-        }
-    </style>
+    <title>ASL Sign Language Translator</title>
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <div class="header">
-        <h1>ASL Sign Language Recognizer</h1>
-        <div class="info">
-            Model: MobileNetV2 &nbsp;|&nbsp; Classes: {{ classes|length }} &nbsp;|&nbsp; Device: {{ device }}
+<div class="header">
+    <div>
+        <h1>🤟 ASL Sign Language Translator</h1>
+        <div class="sub">Type a word → See actual ASL sign images in a row</div>
+    </div>
+    <div class="sub">MobileNetV2 | {{ classes|length }} Classes | {{ device }}</div>
+</div>
+
+<div class="main">
+
+    {% if not dataset_found %}
+    <div class="warning">
+        ⚠️ Dataset not found at expected path. Please check your data folder.
+    </div>
+    {% endif %}
+
+    <!-- Step 1: Type Word -->
+    <div class="card">
+        <div class="card-title">Step 1 — Type Your Word</div>
+        <div class="input-row">
+            <input type="text" class="text-input" id="word-input"
+                   placeholder="TYPE A WORD..."
+                   maxlength="20" autocomplete="off" />
+            <button class="btn btn-blue" onclick="previewWord()">Preview</button>
+            <button class="btn btn-green" onclick="generateASL()">✨ Show ASL Signs</button>
         </div>
+        <div class="preview-row" id="preview-row"></div>
     </div>
 
-    <!-- Main Content -->
-    <div class="main">
-        <!-- Left: Video / Upload -->
-        <div>
-            <div class="card">
-                <div class="card-title">Live Webcam / Image Upload</div>
+    <!-- Step 2: Upload -->
+    <div class="card">
+        <div class="card-title">Step 2 — Upload a Sign Image (Optional)</div>
+        <div class="upload-row">
+            <label class="upload-box" id="upload-box">
+                <input type="file" id="file-input" accept="image/*" />
+                <div class="upload-icon">🖼️</div>
+                <div style="font-size:14px; color:#8B949E;">Click or drag to upload</div>
+            </label>
 
-                <div class="tabs">
-                    <button class="tab active" id="tab-webcam" onclick="switchTab('webcam')">Webcam</button>
-                    <button class="tab" id="tab-upload" onclick="switchTab('upload')">Upload Image</button>
-                </div>
-
-                <!-- Webcam View -->
-                <div id="webcam-view" class="video-container">
-                    <div id="placeholder" class="video-placeholder">
-                        <div style="font-size:60px;">📷</div>
-                        <div>Click "Start Webcam" to begin</div>
-                    </div>
-                    <img id="video-stream" style="display:none;" />
-                </div>
-
-                <!-- Upload View -->
-                <div id="upload-view" style="display:none;">
-                    <label class="upload-area" id="upload-area">
-                        <input type="file" id="file-input" accept="image/*" />
-                        <div class="upload-icon">🖼️</div>
-                        <div>Click or drag image here</div>
-                    </label>
-                    <img id="upload-preview" style="display:none; width:100%; border-radius:10px; margin-top:10px;" />
-                </div>
-
-                <div class="controls">
-                    <button class="btn btn-green" id="webcam-btn" onclick="toggleWebcam()">Start Webcam</button>
-                    <button class="btn btn-blue" id="add-word-btn" onclick="addToWord()">Add to Word</button>
-                    <button class="btn btn-gray" onclick="clearWord()">Clear Word</button>
-                </div>
-            </div>
-
-            <!-- Word Builder -->
-            <div class="word-builder">
-                <span class="word-label">🔤 Word Builder:</span>
-                <span class="word-text" id="spelled-word"></span>
-                <button class="btn btn-blue" onclick="speakWord()">Speak</button>
-            </div>
-        </div>
-
-        <!-- Right: Prediction & Info -->
-        <div>
-            <!-- Prediction Card -->
-            <div class="card prediction-card">
-                <div class="card-title">Prediction</div>
-                <div class="predicted-letter" id="predicted-letter">—</div>
-                <div class="confidence-bar">
-                    <div class="confidence-fill" id="confidence-fill" style="width: 0%"></div>
-                </div>
-                <div class="confidence-text" id="confidence-text">0.0%</div>
-            </div>
-
-            <!-- Reference Card -->
-            <div class="card reference-card">
-                <div class="label">Sign Reference</div>
-                <div class="description" id="reference-text">
-                    Upload an image or start webcam to see the sign description.
-                </div>
-            </div>
-
-            <!-- Class List -->
-            <div class="card">
-                <div class="card-title">All Classes ({{ classes|length }})</div>
-                <div class="class-list" id="class-list">
-                    {% for cls in classes %}
-                        <div class="class-item {% if loop.index is even %}alt{% endif %}">{{ cls }}</div>
-                    {% endfor %}
-                </div>
+            <div class="result-preview" id="result-preview">
+                <img id="result-img" src="" alt="Uploaded" />
+                <div class="pred-big" id="pred-letter">?</div>
+                <div class="conf-small" id="conf-text">0%</div>
             </div>
         </div>
     </div>
 
-    <!-- Footer -->
-    <div class="footer">
-        ASL Sign Language Recognition &mdash; Built with PyTorch + Flask
+    <!-- Step 3: ASL Signs -->
+    <div class="card">
+        <div class="card-title">Step 3 — Your ASL Signs</div>
+
+        <div id="content-area">
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">🤟</div>
+                <div class="empty-text">Type a word and click "Show ASL Signs"</div>
+            </div>
+
+            <div class="loading" id="loading-state" style="display:none;">
+                <div class="spinner"></div>
+                <div>Loading ASL signs...</div>
+            </div>
+
+            <div class="asl-grid" id="asl-grid" style="display:none;"></div>
+        </div>
+
+        <div class="word-bar" id="word-bar" style="display:none;">
+            <span class="word-label">🔤 Word:</span>
+            <span class="word-display" id="spelled-word"></span>
+            <button class="btn btn-blue" onclick="speakWord()">🔊 Speak</button>
+        </div>
     </div>
 
-    <script>
-        // State
-        let webcamActive = false;
-        let webcamInterval = null;
-        let currentPrediction = { class: '—', confidence: 0 };
+    <!-- Class Reference -->
+    <div class="card">
+        <div class="card-title">ASL Alphabet — {{ classes|length }} Classes</div>
+        <div class="class-grid">
+            {% for cls in classes %}
+                <div class="class-chip {% if loop.index is even %}alt{% endif %}">{{ cls }}</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
 
-        // Tab switching
-        function switchTab(tab) {
-            document.getElementById('tab-webcam').className = tab === 'webcam' ? 'tab active' : 'tab';
-            document.getElementById('tab-upload').className = tab === 'upload' ? 'tab active' : 'tab';
-            document.getElementById('webcam-view').style.display = tab === 'webcam' ? 'flex' : 'none';
-            document.getElementById('upload-view').style.display = tab === 'upload' ? 'block' : 'none';
-        }
+<div class="footer">ASL Sign Language Recognition &mdash; PyTorch + Flask</div>
 
-        // Webcam
-        function toggleWebcam() {
-            if (webcamActive) {
-                stopWebcam();
-            } else {
-                startWebcam();
-            }
-        }
+<script src="/static/script.js"></script>
 
-        function startWebcam() {
-            document.getElementById('video-stream').style.display = 'block';
-            document.getElementById('placeholder').style.display = 'none';
-            document.getElementById('webcam-btn').textContent = 'Stop Webcam';
-            document.getElementById('webcam-btn').className = 'btn btn-red';
-            document.getElementById('video-stream').src = '/webcam_feed';
-            webcamActive = true;
-        }
-
-        function stopWebcam() {
-            document.getElementById('video-stream').src = '';
-            document.getElementById('video-stream').style.display = 'none';
-            document.getElementById('placeholder').style.display = 'flex';
-            document.getElementById('webcam-btn').textContent = 'Start Webcam';
-            document.getElementById('webcam-btn').className = 'btn btn-green';
-            webcamActive = false;
-        }
-
-        // Image upload
-        document.getElementById('file-input').addEventListener('change', async function(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-                document.getElementById('upload-preview').src = evt.target.result;
-                document.getElementById('upload-preview').style.display = 'block';
-            };
-            reader.readAsDataURL(file);
-
-            const formData = new FormData();
-            formData.append('image', file);
-
-            try {
-                const response = await fetch('/predict', {
-                    method: 'POST',
-                    body: formData
-                });
-                const data = await response.json();
-                if (data.error) {
-                    alert('Error: ' + data.error);
-                } else {
-                    updatePrediction(data.class_name, data.confidence, data.reference);
-                }
-            } catch (err) {
-                alert('Upload failed: ' + err);
-            }
-        });
-
-        // Update UI
-        function updatePrediction(cls, conf, ref) {
-            currentPrediction = { class: cls, confidence: conf };
-            document.getElementById('predicted-letter').textContent = cls;
-            document.getElementById('confidence-fill').style.width = conf + '%';
-            document.getElementById('confidence-text').textContent = conf.toFixed(1) + '%';
-            document.getElementById('reference-text').textContent = cls + ': ' + ref;
-
-            // Color code confidence
-            const confText = document.getElementById('confidence-text');
-            if (conf >= 90) confText.style.color = '#3FB950';
-            else if (conf >= 70) confText.style.color = '#D29922';
-            else confText.style.color = '#F85149';
-        }
-
-        // Word builder
-        let spelledWord = '';
-
-        function addToWord() {
-            if (currentPrediction.class !== '—' && currentPrediction.confidence >= 75) {
-                const cls = currentPrediction.class;
-                if (cls === 'space') {
-                    spelledWord += ' ';
-                } else if (cls !== 'del' && cls !== 'nothing') {
-                    spelledWord += cls;
-                }
-                document.getElementById('spelled-word').textContent = spelledWord;
-            }
-        }
-
-        function clearWord() {
-            spelledWord = '';
-            document.getElementById('spelled-word').textContent = '';
-        }
-
-        function speakWord() {
-            if (!spelledWord.trim()) return;
-            const utterance = new SpeechSynthesisUtterance(spelledWord.trim());
-            utterance.rate = 0.8;
-            speechSynthesis.speak(utterance);
-        }
-
-        // Drag and drop
-        const uploadArea = document.getElementById('upload-area');
-        uploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadArea.style.borderColor = '#58A6FF';
-        });
-        uploadArea.addEventListener('dragleave', () => {
-            uploadArea.style.borderColor = '#30363D';
-        });
-        uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.style.borderColor = '#30363D';
-            const file = e.dataTransfer.files[0];
-            if (file) {
-                document.getElementById('file-input').files = e.dataTransfer.files;
-                document.getElementById('file-input').dispatchEvent(new Event('change'));
-            }
-        });
-    </script>
 </body>
 </html>
