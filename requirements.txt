@@ -1,0 +1,12 @@
+torch
+torchvision
+torchmetrics
+kagglehub
+tqdm
+pillow
+opencv-python
+matplotlib
+seaborn
+scikit-learn
+pyyaml
+tensorboard
