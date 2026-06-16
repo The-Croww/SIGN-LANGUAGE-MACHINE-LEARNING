@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>signyarn! — Learn ASL Signs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/landing.css">
+</head>
+
+<body>
+
+  <!-- NAV -->
+<nav class="nav">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">signyarn!</a>
+        <div class="nav-links">
+            <a href="javascript:void(0)" onclick="scrollToSection('features')">Features</a>
+            <a href="javascript:void(0)" onclick="scrollToSection('how-it-works')">How it works</a>
+            <a href="javascript:void(0)" onclick="scrollToSection('about')">About</a>
+            <a href="/app" class="btn-nav">Get Started</a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+  <!-- HERO — Dark banner like Flow Paint Co -->
+<section class="hero" id="hero">
+    <div class="hero-banner">
+        <h1 class="hero-title">Learn Sign Language<br>with AI Power</h1>
+    </div>
+    <div class="hero-inner">
+        <p class="hero-sub">
+            Our machine learning model recognizes American Sign Language alphabet in real-time.
+            Practice, learn, and track your progress.
+        </p>
+        <div class="hero-actions">
+            <a href="/app" class="btn-primary">Try It Now →</a>
+            <a href="javascript:void(0)" onclick="scrollToSection('how-it-works')" class="btn-secondary">How it works</a>
+        </div>
+    </div>
+</section>
+
+  <!-- WHO WE ARE — Title left, text right, like Flow Paint Co -->
+<section class="who-we-are" id="features">
+    <div class="who-inner">
+        <h2 class="who-title">What can you do?</h2>
+        <p class="who-desc">
+            Simple tools designed for beginners. Learn ASL at your own pace.
+            Type any word and instantly see the ASL sign for each letter and number.
+        </p>
+    </div>
+    <div class="who-cards">
+        <div class="who-card">
+            <div class="who-card-img">
+                <span>📝</span>
+            </div>
+            <div class="who-card-label">
+                <span class="who-name">Type & See Signs</span>
+                <span class="who-role">Instant</span>
+            </div>
+        </div>
+        <div class="who-card">
+            <div class="who-card-img">
+                <span>📷</span>
+            </div>
+            <div class="who-card-label">
+                <span class="who-name">Upload & Recognize</span>
+                <span class="who-role">AI Powered</span>
+            </div>
+        </div>
+        <div class="who-card">
+            <div class="who-card-img">
+                <span>🔤</span>
+            </div>
+            <div class="who-card-label">
+                <span class="who-name">Learn Alphabet</span>
+                <span class="who-role">A-Z + 0-9</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <!-- WHAT WE DO — Dark background, 2 cards side by side -->
+<section class="what-we-do" id="how-it-works">
+    <div class="what-inner">
+        <h2 class="what-title">How it works</h2>
+        <div class="what-cards">
+            <div class="what-card what-card-left">
+                <div class="what-card-icon">1</div>
+                <h3>Upload a Photo</h3>
+                <p>Take a photo of your hand signing a letter, or choose from our examples. We support all 26 letters plus space, delete, and nothing.</p>
+                <div class="what-tags">
+                    <span>📷 Camera</span>
+                    <span>🖼️ Gallery</span>
+                    <span>✋ Hand</span>
+                </div>
+            </div>
+            <div class="what-card what-card-right">
+                <div class="what-card-icon">2</div>
+                <h3>AI Analyzes</h3>
+                <p>Our MobileNetV2 model processes your image through multiple layers to identify the exact sign you're making.</p>
+                <div class="what-tags">
+                    <span>🧠 PyTorch</span>
+                    <span>📊 98.4%</span>
+                    <span>⚡ Real-time</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <!-- ABOUT -->
+<section class="about" id="about">
+    <div class="about-inner">
+        <div class="about-left">
+            <div class="section-tag">About</div>
+            <h2 class="section-title">Built for learning, powered by PyTorch</h2>
+            <p class="about-desc">signyarn! uses a convolutional neural network (CNN) trained on the ASL alphabet dataset to recognize hand signs in real-time. The model achieves 98.41% accuracy on the test set.</p>
+            <p class="about-desc">The project was built as part of the SLML-IT Elective, combining modern web development with machine learning to create an accessible tool for ASL education.</p>
+            <div class="about-tech">
+                <span class="tech-tag">PyTorch</span>
+                <span class="tech-tag">Flask</span>
+                <span class="tech-tag">MobileNetV2</span>
+                <span class="tech-tag">Transfer Learning</span>
+            </div>
+        </div>
+        <div class="about-right">
+            <div class="model-card">
+                <div class="model-card-label">Model Performance</div>
+                <div class="model-metric">
+                    <span class="model-metric-val">98.41%</span>
+                    <span class="model-metric-key">Accuracy</span>
+                </div>
+                <div class="model-metric">
+                    <span class="model-metric-val">37</span>
+                    <span class="model-metric-key">Classes (A-Z + space + del + nothing)</span>
+                </div>
+                <div class="model-metric">
+                    <span class="model-metric-val">70/15/15</span>
+                    <span class="model-metric-key">Train / Val / Test Split</span>
+                </div>
+                <div class="model-metric">
+                    <span class="model-metric-val">224×224</span>
+                    <span class="model-metric-key">Input Resolution</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+  <!-- FOOTER — Eclipse style -->
+<footer class="footer-eclipse">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo-big">signyarn!</div>
+        </div>
+        <div class="footer-nav">
+            <div class="footer-col">
+                <a href="javascript:void(0)" onclick="scrollToSection('features')">Features</a>
+                <a href="javascript:void(0)" onclick="scrollToSection('how-it-works')">How it works</a>
+            </div>
+            <div class="footer-col">
+                <a href="javascript:void(0)" onclick="scrollToSection('about')">About</a>
+                <a href="/app">Get Started</a>
+            </div>
+            <div class="footer-col">
+                <a href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="https://twitter.com" target="_blank" rel="noopener">Twitter ↗</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 signyarn!. All rights reserved.</p>
+        <p>IT Elective Project</p>
+    </div>
+</footer>
+
+<script>
+    // Mobile toggle
+    document.querySelector('.nav-toggle').addEventListener('click', function() {
+        this.classList.toggle('active');
+        document.querySelector('.nav-links').classList.toggle('open');
+    });
+
+    // Smooth scroll
+    function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelector('.nav-links').classList.remove('open');
+            document.querySelector('.nav-toggle').classList.remove('active');
+        }
+    }
+</script>
+
+</body>
+</html>

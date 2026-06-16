@@ -1,0 +1,651 @@
+/* ===== CSS VARIABLES ===== */
+:root {
+    --bg-cream: #F5F0E8;
+    --bg-sage: #B8C5B9;
+    --bg-sand: #D4A373;
+    --bg-gold: #E9C46A;
+    --bg-lavender: #C9B1D4;
+    --text-dark: #2D2D2D;
+    --text-mid: #5A5A5A;
+    --white: #FFFFFF;
+    --card-bg: #FFFFFF;
+    --border: #E0DCD5;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    letter-spacing: -0.5px;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: rgba(245, 240, 232, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+}
+
+.nav-inner {
+    width: 100%;
+    max-width: 1200px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.nav-links a:hover {
+    color: var(--text-dark);
+}
+
+.btn-nav {
+    padding: 8px 20px;
+    background: var(--text-dark) !important;
+    color: var(--white) !important;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: opacity 0.2s !important;
+}
+
+.btn-nav:hover {
+    opacity: 0.8;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-dark);
+    border-radius: 2px;
+    transition: all 0.3s;
+}
+
+.nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ===== HERO — Dark banner like Flow Paint Co ===== */
+.hero {
+    width: 100%;
+    background: var(--text-dark);
+    padding: 80px 40px 60px;
+}
+
+.hero-banner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 0 40px;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    color: var(--white);
+    text-align: center;
+}
+
+.hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+.hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    letter-spacing: 0;
+    margin-bottom: 32px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-primary {
+    padding: 14px 32px;
+    background: var(--white);
+    color: var(--text-dark);
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.85;
+}
+
+.btn-secondary {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.btn-secondary:hover {
+    border-color: var(--white);
+}
+
+/* ===== WHO WE ARE — Title left, text right ===== */
+.who-we-are {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px 40px;
+}
+
+.who-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    margin-bottom: 50px;
+}
+
+.who-title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--text-dark);
+    flex-shrink: 0;
+}
+
+.who-desc {
+    font-size: 1rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-width: 480px;
+    text-align: left;
+}
+
+/* ===== WHO CARDS — 3 in a row with colored backgrounds ===== */
+.who-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.who-card {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+.who-card:nth-child(1) {
+    background: var(--bg-sage);
+}
+
+.who-card:nth-child(2) {
+    background: var(--text-dark);
+}
+
+.who-card:nth-child(3) {
+    background: var(--bg-sand);
+}
+
+.who-card-img {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.who-card-img span {
+    font-size: 80px;
+    opacity: 0.9;
+}
+
+.who-card-label {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.who-card:nth-child(1) .who-card-label,
+.who-card:nth-child(3) .who-card-label {
+    background: var(--white);
+}
+
+.who-card:nth-child(2) .who-card-label {
+    background: var(--white);
+}
+
+.who-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+}
+
+.who-role {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===== WHAT WE DO — Dark background, 2 cards side by side ===== */
+.what-we-do {
+    width: 100%;
+    background: var(--text-dark);
+    padding: 80px 40px;
+    margin-top: 80px;
+}
+
+.what-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.what-title {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.what-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.what-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+}
+
+.what-card-left {
+    transform: rotate(-2deg);
+}
+
+.what-card-right {
+    transform: rotate(2deg);
+}
+
+.what-card-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--text-dark);
+    color: var(--white);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.what-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.what-card p {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.what-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.what-tags span {
+    padding: 6px 14px;
+    background: var(--bg-cream);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* ===== ABOUT ===== */
+.about {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px;
+}
+
+.about-inner {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 60px;
+    align-items: center;
+}
+
+.section-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    background: var(--bg-sage);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    letter-spacing: 0;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    max-width: 500px;
+}
+
+.about-desc {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    letter-spacing: 0;
+    margin-bottom: 16px;
+}
+
+.about-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.tech-tag {
+    padding: 6px 16px;
+    background: var(--bg-sage);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: 0;
+}
+
+.model-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+}
+
+.model-card-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 24px;
+}
+
+.model-metric {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.model-metric:last-child {
+    border-bottom: none;
+}
+
+.model-metric-val {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.model-metric-key {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* ===== FOOTER — Eclipse style ===== */
+.footer-eclipse {
+    width: 100%;
+    background: var(--text-dark);
+    color: var(--white);
+    padding: 60px 40px 30px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 80px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-logo-big {
+    font-size: 120px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    color: var(--white);
+    line-height: 0.6;
+}
+
+.footer-nav {
+    display: flex;
+    gap: 50px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 130px;
+}
+
+.footer-col a {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.65);
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-col a:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+.footer-col a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 3px;
+}
+
+.footer-bottom p:last-child {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .who-inner {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .who-desc {
+        max-width: 100%;
+    }
+    .who-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .what-cards {
+        grid-template-columns: 1fr;
+    }
+    .what-card-left,
+    .what-card-right {
+        transform: none;
+    }
+    .about-inner {
+        grid-template-columns: 1fr;
+    }
+    .about-right {
+        order: -1;
+    }
+    .footer-inner {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: flex;
+    }
+    .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--bg-cream);
+        padding: 24px 40px;
+        border-bottom: 1px solid var(--border);
+        gap: 20px;
+        transform: translateY(-100%);
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s;
+    }
+    .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: all;
+    }
+    .hero-title {
+        font-size: 2.8rem;
+        letter-spacing: -1px;
+    }
+    .hero-actions {
+        flex-direction: column;
+    }
+    .who-cards {
+        grid-template-columns: 1fr;
+    }
+    .who-title,
+    .what-title {
+        font-size: 2.2rem;
+    }
+    .footer-nav {
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+}

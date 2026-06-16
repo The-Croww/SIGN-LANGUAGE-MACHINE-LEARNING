@@ -1,6 +1,6 @@
 """
-ASL Sign Language Recognition — Text to Sign Translator
-Shows actual ASL sign images from the dataset!
+signyarn! — ASL Sign Language Recognition Web App
+Landing page + Main application
 """
 import os
 import sys
@@ -15,8 +15,6 @@ sys.path.insert(0, os.path.dirname(__file__))
 from src.model import build_model
 
 app = Flask(__name__)
-
-# Enable static file serving
 app.static_folder = 'static'
 
 # ============================================================
@@ -106,17 +104,12 @@ def find_sign_image(class_name: str):
     for name in names_to_try:
         class_dir = DATASET_PATH / name
         if class_dir.exists() and class_dir.is_dir():
-            # Try .jpg files first
             jpg_files = list(class_dir.glob("*.jpg")) + list(class_dir.glob("*.JPG"))
             if jpg_files:
                 return str(jpg_files[0])
-
-            # Try .jpeg files
             jpeg_files = list(class_dir.glob("*.jpeg")) + list(class_dir.glob("*.JPEG"))
             if jpeg_files:
                 return str(jpeg_files[0])
-
-            # Try .png files
             png_files = list(class_dir.glob("*.png")) + list(class_dir.glob("*.PNG"))
             if png_files:
                 return str(png_files[0])
@@ -153,7 +146,13 @@ ASL_REFERENCE = {
 # PAGES
 # ============================================================
 @app.route('/')
-def index():
+def landing():
+    """Landing page — signyarn! homepage"""
+    return render_template('landing.html')
+
+@app.route('/app')
+def app_page():
+    """Main application page — the ASL translator"""
     classes = sorted(idx_to_class.values()) if idx_to_class else []
     return render_template('index.html', classes=classes, device=str(device),
                            dataset_found=DATASET_PATH is not None)
@@ -244,7 +243,7 @@ def predict():
 
 if __name__ == '__main__':
     print("\n" + "=" * 50)
-    print("  ASL Sign Language Translator")
+    print("  signyarn! — ASL Sign Language Translator")
     print(f"  Dataset: {DATASET_PATH}")
     print("  Open: http://127.0.0.1:5000")
     print("=" * 50 + "\n")

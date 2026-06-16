@@ -3,50 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASL Sign Language Translator</title>
+    <title>signyarn! — ASL Translator</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
 
-<div class="header">
-    <div>
-        <h1>🤟 ASL Sign Language Translator</h1>
-        <div class="sub">Type a word → See actual ASL sign images in a row</div>
-    </div>
-    <div class="sub">MobileNetV2 | {{ classes|length }} Classes | {{ device }}</div>
-</div>
+<header class="app-header">
+    <a href="/" class="back-btn">← Back</a>
+    <a href="/" class="app-logo">signyarn!</a>
+</header>
 
 <div class="main">
 
     {% if not dataset_found %}
-    <div class="warning">
-        ⚠️ Dataset not found at expected path. Please check your data folder.
-    </div>
+    <div class="warning">⚠️ Dataset not found at expected path.</div>
     {% endif %}
 
-    <!-- Step 1: Type Word -->
+    <!-- Type word -->
     <div class="card">
-        <div class="card-title">Step 1 — Type Your Word</div>
+        <div class="card-title">Type your word</div>
         <div class="input-row">
             <input type="text" class="text-input" id="word-input"
-                   placeholder="TYPE A WORD..."
-                   maxlength="20" autocomplete="off" />
+                   placeholder="TYPE A WORD…" maxlength="20" autocomplete="off" />
             <button class="btn btn-blue" onclick="previewWord()">Preview</button>
             <button class="btn btn-green" onclick="generateASL()">✨ Show ASL Signs</button>
         </div>
         <div class="preview-row" id="preview-row"></div>
     </div>
 
-    <!-- Step 2: Upload -->
-    <div class="card">
-        <div class="card-title">Step 2 — Upload a Sign Image (Optional)</div>
+    <!-- Tabbed section -->
+    <div class="card" style="padding-bottom: 0;">
+        <nav class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('asl', this)">🤟 ASL Signs</button>
+            <button class="tab-btn" onclick="switchTab('upload', this)">🖼️ Upload & Identify</button>
+        </nav>
+    </div>
+
+    <!-- Tab: ASL Signs -->
+    <div class="card tab-panel" id="tab-asl">
+        <div class="empty-state" id="empty-state">
+            <div class="empty-icon">🤟</div>
+            <div class="empty-text">Type a word and click "Show ASL Signs"</div>
+        </div>
+        <div class="loading" id="loading-state" style="display:none;">
+            <div class="spinner"></div>
+            <div>Loading ASL signs…</div>
+        </div>
+        <div class="asl-grid" id="asl-grid" style="display:none;"></div>
+        <div class="word-bar" id="word-bar" style="display:none;">
+            <span class="word-label">🔤 Word:</span>
+            <span class="word-display" id="spelled-word"></span>
+            <button class="btn btn-blue" onclick="speakWord()">🔊 Speak</button>
+        </div>
+    </div>
+
+    <!-- Tab: Upload -->
+    <div class="card tab-panel" id="tab-upload" style="display:none;">
+        <div class="card-title">Upload a Sign Image</div>
         <div class="upload-row">
             <label class="upload-box" id="upload-box">
                 <input type="file" id="file-input" accept="image/*" />
                 <div class="upload-icon">🖼️</div>
                 <div style="font-size:14px; color:#8B949E;">Click or drag to upload</div>
             </label>
-
             <div class="result-preview" id="result-preview">
                 <img id="result-img" src="" alt="Uploaded" />
                 <div class="pred-big" id="pred-letter">?</div>
@@ -55,45 +74,10 @@
         </div>
     </div>
 
-    <!-- Step 3: ASL Signs -->
-    <div class="card">
-        <div class="card-title">Step 3 — Your ASL Signs</div>
-
-        <div id="content-area">
-            <div class="empty-state" id="empty-state">
-                <div class="empty-icon">🤟</div>
-                <div class="empty-text">Type a word and click "Show ASL Signs"</div>
-            </div>
-
-            <div class="loading" id="loading-state" style="display:none;">
-                <div class="spinner"></div>
-                <div>Loading ASL signs...</div>
-            </div>
-
-            <div class="asl-grid" id="asl-grid" style="display:none;"></div>
-        </div>
-
-        <div class="word-bar" id="word-bar" style="display:none;">
-            <span class="word-label">🔤 Word:</span>
-            <span class="word-display" id="spelled-word"></span>
-            <button class="btn btn-blue" onclick="speakWord()">🔊 Speak</button>
-        </div>
-    </div>
-
-    <!-- Class Reference -->
-    <div class="card">
-        <div class="card-title">ASL Alphabet — {{ classes|length }} Classes</div>
-        <div class="class-grid">
-            {% for cls in classes %}
-                <div class="class-chip {% if loop.index is even %}alt{% endif %}">{{ cls }}</div>
-            {% endfor %}
-        </div>
-    </div>
 </div>
 
-<div class="footer">ASL Sign Language Recognition &mdash; PyTorch + Flask</div>
+<div class="footer">© 2026 signyarn!. All rights reserved.</div>
 
 <script src="/static/script.js"></script>
-
-</body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0cb361a98d0ddc8',t:'MTc4MTYyNzU1NA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

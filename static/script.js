@@ -15,21 +15,18 @@ function previewWord() {
     previewRow.innerHTML = '';
 
     if (!word) {
-        previewRow.innerHTML = '<div style="color:#484F58;">Type a word and click Preview</div>';
+        previewRow.innerHTML = '<div style="color:#8A8A8A; font-size:14px;">Type a word and click Preview</div>';
         return;
     }
 
-    // Create preview boxes for each letter
     for (let i = 0; i < word.length; i++) {
         const char = word[i];
 
         if (char === ' ') {
-            // Space indicator
             const space = document.createElement('div');
             space.className = 'preview-space';
             previewRow.appendChild(space);
         } else {
-            // Letter box
             const box = document.createElement('div');
             box.className = 'preview-box';
             box.textContent = char;
@@ -37,9 +34,8 @@ function previewWord() {
         }
     }
 
-    // Letter count hint
     const hint = document.createElement('span');
-    hint.style.cssText = 'margin-left:10px; color:#484F58; font-size:12px;';
+    hint.style.cssText = 'margin-left:10px; color:#8A8A8A; font-size:12px; font-weight:500;';
     hint.textContent = `${word.replace(/ /g, '').length} letters`;
     previewRow.appendChild(hint);
 }
@@ -62,14 +58,12 @@ async function generateASL() {
     const grid = document.getElementById('asl-grid');
     const wordBar = document.getElementById('word-bar');
 
-    // Show loading state
     empty.style.display = 'none';
     grid.style.display = 'none';
     loading.style.display = 'block';
     wordBar.style.display = 'none';
 
     try {
-        // Fetch ASL signs from server
         const response = await fetch('/get_sign_images', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -78,23 +72,19 @@ async function generateASL() {
 
         const data = await response.json();
 
-        // Hide loading, show grid
         loading.style.display = 'none';
         grid.style.display = 'flex';
         wordBar.style.display = 'flex';
 
-        // Update spelled word display
         document.getElementById('spelled-word').textContent = data.word;
         grid.innerHTML = '';
 
         if (data.signs.length === 0) {
-            grid.innerHTML = '<div class="empty-text">No signs found</div>';
+            grid.innerHTML = '<div class="empty-text" style="color:#8A8A8A; font-size:16px; width:100%; text-align:center; padding:40px;">No signs found</div>';
             return;
         }
 
-        // Create a card for each sign
         data.signs.forEach((sign, index) => {
-            // Add arrow connector between cards
             if (index > 0) {
                 const conn = document.createElement('div');
                 conn.className = 'connector';
@@ -102,11 +92,9 @@ async function generateASL() {
                 grid.appendChild(conn);
             }
 
-            // Create sign card
             const card = document.createElement('div');
             card.className = 'asl-card';
 
-            // Confidence badge styling
             let confClass = 'asl-conf';
             let confText = 'From dataset';
 
@@ -119,7 +107,6 @@ async function generateASL() {
                 confClass += ' none';
             }
 
-            // Image source from Flask route
             const imgSrc = `/img/${sign.label}`;
 
             card.innerHTML = `
@@ -127,7 +114,7 @@ async function generateASL() {
                 <div class="asl-img-container">
                     <img src="${imgSrc}" alt="Sign for ${sign.label}"
                          onerror="this.style.display='none'; this.nextSibling.style.display='flex';" />
-                    <div style="font-size:60px; color:#30363D; display:none;">${sign.char}</div>
+                    <div style="font-size:60px; color:#2D2D2D; display:none; font-weight:700;">${sign.char}</div>
                 </div>
                 <div class="asl-letter">${sign.char === ' ' ? '␣' : sign.char}</div>
                 <div class="asl-ref">${sign.reference}</div>
@@ -137,7 +124,6 @@ async function generateASL() {
             grid.appendChild(card);
         });
 
-        // Scroll to ASL grid
         setTimeout(() => {
             grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 300);
@@ -156,7 +142,6 @@ document.getElementById('file-input').addEventListener('change', async function(
     const file = e.target.files[0];
     if (!file) return;
 
-    // Show image preview
     const reader = new FileReader();
     reader.onload = function(evt) {
         document.getElementById('result-img').src = evt.target.result;
@@ -164,7 +149,6 @@ document.getElementById('file-input').addEventListener('change', async function(
     };
     reader.readAsDataURL(file);
 
-    // Upload to server for prediction
     const formData = new FormData();
     formData.append('image', file);
 
@@ -185,7 +169,7 @@ document.getElementById('file-input').addEventListener('change', async function(
         } else {
             document.getElementById('pred-letter').textContent = data.class_name;
             document.getElementById('conf-text').textContent = data.confidence + '%';
-            document.getElementById('conf-text').style.color = data.confidence >= 90 ? '#3FB950' : '#D29922';
+            document.getElementById('conf-text').style.color = data.confidence >= 90 ? '#7C9885' : '#D4A373';
         }
     } catch (err) {
         document.getElementById('pred-letter').textContent = '❌';
@@ -193,21 +177,21 @@ document.getElementById('file-input').addEventListener('change', async function(
     }
 });
 
-// Drag and drop for upload
+// Drag and drop
 const uploadBox = document.getElementById('upload-box');
 
 uploadBox.addEventListener('dragover', function(e) {
     e.preventDefault();
-    uploadBox.style.borderColor = '#58A6FF';
+    uploadBox.style.borderColor = '#7C9885';
 });
 
 uploadBox.addEventListener('dragleave', function() {
-    uploadBox.style.borderColor = '#30363D';
+    uploadBox.style.borderColor = '#E0DCD5';
 });
 
 uploadBox.addEventListener('drop', function(e) {
     e.preventDefault();
-    uploadBox.style.borderColor = '#30363D';
+    uploadBox.style.borderColor = '#E0DCD5';
 
     const file = e.dataTransfer.files[0];
     if (file) {
@@ -239,3 +223,10 @@ document.getElementById('word-input').addEventListener('keydown', function(e) {
         generateASL();
     }
 });
+
+function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).style.display = 'block';
+    btn.classList.add('active');
+}
