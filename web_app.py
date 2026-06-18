@@ -150,6 +150,14 @@ def landing():
     """Landing page — signyarn! homepage"""
     return render_template('landing.html')
 
+@app.route('/presentation')
+def presentation():
+    return render_template('presentation.html')
+
+@app.route('/walkthrough')
+def walkthrough():
+    return render_template('walkthrough.html')
+
 @app.route('/app')
 def app_page():
     """Main application page — the ASL translator"""

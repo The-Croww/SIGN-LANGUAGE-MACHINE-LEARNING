@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>signyarn! — Walkthrough</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/walkthrough.css">
+</head>
+<body>
+
+<div class="wt-wrap">
+    <!-- Scene: one full-screen animated canvas -->
+    <canvas id="bg-canvas" class="bg-canvas"></canvas>
+
+    <!-- Top bar -->
+    <div class="wt-topbar">
+        <a href="/" class="wt-logo">signyarn!</a>
+        <div class="wt-topbar-right">
+            <a href="/presentation" class="wt-link">Presentation</a>
+            <a href="/app" class="wt-link cta">Try App</a>
+        </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="wt-progress-track">
+        <div class="wt-progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- Scene container -->
+    <div class="wt-scenes" id="wt-scenes">
+
+        <!-- Scene 0: Cold open -->
+        <div class="wt-scene active" data-scene="0">
+            <div class="scene-inner center-center">
+                <div class="cold-eyebrow">American Sign Language Recognition</div>
+                <h1 class="cold-title">signyarn!</h1>
+                <div class="cold-cursor"></div>
+            </div>
+        </div>
+
+        <!-- Scene 1: Problem statement -->
+        <div class="wt-scene" data-scene="1">
+            <div class="scene-inner left-center">
+                <div class="scene-eyebrow">The Challenge</div>
+                <h2 class="scene-h2">Millions use ASL.<br>Recognition tools are hard to access.</h2>
+                <div class="problem-list">
+                    <div class="prob-item" style="--delay: 0.3s">Expensive specialized hardware</div>
+                    <div class="prob-item" style="--delay: 0.55s">No lightweight browser-based tools</div>
+                    <div class="prob-item" style="--delay: 0.8s">High setup complexity for developers</div>
+                </div>
+            </div>
+            <div class="scene-accent accent-right"></div>
+        </div>
+
+        <!-- Scene 2: Solution -->
+        <div class="wt-scene" data-scene="2">
+            <div class="scene-inner center-center">
+                <div class="scene-eyebrow">The Solution</div>
+                <h2 class="scene-h2 center">One photo.<br>Instant ASL recognition.</h2>
+                <div class="solution-code">
+                    <div class="sol-line"><span class="sol-method">POST</span> <span class="sol-path">/predict</span></div>
+                    <div class="sol-response">
+                        <span class="sol-key">"class_name"</span>: <span class="sol-str">"A"</span><span class="sol-comma">,</span><br>
+                        <span class="sol-key">"confidence"</span>: <span class="sol-num">97.3</span><span class="sol-comma">,</span><br>
+                        <span class="sol-key">"reference"</span>: <span class="sol-str">"Thumb on side of fist"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 3: Model architecture -->
+        <div class="wt-scene" data-scene="3">
+            <div class="scene-inner left-center">
+                <div class="scene-eyebrow">ML Architecture</div>
+                <h2 class="scene-h2">MobileNetV2<br>Transfer Learning</h2>
+                <div class="arch-flow">
+                    <div class="af-box" style="--delay:0.2s">224x224 Image</div>
+                    <div class="af-arrow" style="--delay:0.4s">&#8594;</div>
+                    <div class="af-box accent" style="--delay:0.5s">MobileNetV2 Backbone</div>
+                    <div class="af-arrow" style="--delay:0.7s">&#8594;</div>
+                    <div class="af-box" style="--delay:0.8s">Softmax Classifier</div>
+                    <div class="af-arrow" style="--delay:1.0s">&#8594;</div>
+                    <div class="af-box green" style="--delay:1.1s">Prediction + Confidence</div>
+                </div>
+                <div class="arch-stat-row">
+                    <div class="arch-stat">
+                        <div class="as-val">87k+</div>
+                        <div class="as-key">Training images</div>
+                    </div>
+                    <div class="arch-stat">
+                        <div class="as-val">37</div>
+                        <div class="as-key">Classes</div>
+                    </div>
+                    <div class="arch-stat">
+                        <div class="as-val green">98.4%</div>
+                        <div class="as-key">Val. accuracy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 4: Feature 1 - Upload & Classify -->
+        <div class="wt-scene" data-scene="4">
+            <div class="scene-inner split">
+                <div class="split-left">
+                    <div class="scene-eyebrow">Feature 01</div>
+                    <h2 class="scene-h2">Upload &amp; Classify</h2>
+                    <p class="scene-body">Drop any hand sign image. The model analyzes the visual features and returns the letter, confidence score, and a plain-English description of the hand shape.</p>
+                    <div class="feat-pill">
+                        <span class="fp-dot green"></span>Sub-second inference
+                    </div>
+                    <div class="feat-pill" style="--pd: 0.15s">
+                        <span class="fp-dot blue"></span>CPU-only — no GPU needed
+                    </div>
+                </div>
+                <div class="split-right">
+                    <div class="mock-upload">
+                        <div class="mock-upload-zone">
+                            <div class="mock-icon">&#8613;</div>
+                            <div class="mock-label">Drop image here</div>
+                        </div>
+                        <div class="mock-result">
+                            <div class="mock-result-letter">A</div>
+                            <div class="mock-result-conf">97.3% confident</div>
+                            <div class="mock-result-ref">Thumb on side of fist</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 5: Feature 2 - Word to Sign -->
+        <div class="wt-scene" data-scene="5">
+            <div class="scene-inner split">
+                <div class="split-left">
+                    <div class="scene-eyebrow">Feature 02</div>
+                    <h2 class="scene-h2">Word to Sign</h2>
+                    <p class="scene-body">Type any word. The app looks up each letter in the dataset and returns the full ASL letter sequence with reference images — great for learning.</p>
+                    <div class="feat-pill">
+                        <span class="fp-dot green"></span>Full alphabet A–Z
+                    </div>
+                    <div class="feat-pill" style="--pd: 0.15s">
+                        <span class="fp-dot orange"></span>Numbers 0–9 + DEL + SPACE
+                    </div>
+                </div>
+                <div class="split-right">
+                    <div class="mock-word">
+                        <div class="mock-word-input">HELLO</div>
+                        <div class="mock-word-signs">
+                            <div class="mock-sign-cell" style="--i:0">H</div>
+                            <div class="mock-sign-cell" style="--i:1">E</div>
+                            <div class="mock-sign-cell" style="--i:2">L</div>
+                            <div class="mock-sign-cell" style="--i:3">L</div>
+                            <div class="mock-sign-cell" style="--i:4">O</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 6: Training Pipeline -->
+        <div class="wt-scene" data-scene="6">
+            <div class="scene-inner center-center">
+                <div class="scene-eyebrow">How It Was Built</div>
+                <h2 class="scene-h2 center">Training Pipeline</h2>
+                <div class="pipeline-timeline">
+                    <div class="ptl-step" style="--i:0">
+                        <div class="ptl-dot blue"></div>
+                        <div class="ptl-line"></div>
+                        <div class="ptl-label">Download Dataset</div>
+                        <div class="ptl-sub">kagglehub &rarr; data/</div>
+                    </div>
+                    <div class="ptl-step" style="--i:1">
+                        <div class="ptl-dot green"></div>
+                        <div class="ptl-line"></div>
+                        <div class="ptl-label">Augment</div>
+                        <div class="ptl-sub">Flip &bull; Rotate &bull; Color jitter</div>
+                    </div>
+                    <div class="ptl-step" style="--i:2">
+                        <div class="ptl-dot orange"></div>
+                        <div class="ptl-line"></div>
+                        <div class="ptl-label">Train</div>
+                        <div class="ptl-sub">Early stop &bull; Step LR</div>
+                    </div>
+                    <div class="ptl-step" style="--i:3">
+                        <div class="ptl-dot blue"></div>
+                        <div class="ptl-line"></div>
+                        <div class="ptl-label">Select Best</div>
+                        <div class="ptl-sub">best_model.pt saved</div>
+                    </div>
+                    <div class="ptl-step" style="--i:4">
+                        <div class="ptl-dot green"></div>
+                        <div class="ptl-line"></div>
+                        <div class="ptl-label">Deploy</div>
+                        <div class="ptl-sub">Flask &bull; CPU inference</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 7: Results -->
+        <div class="wt-scene" data-scene="7">
+            <div class="scene-inner center-center">
+                <div class="scene-eyebrow">Performance</div>
+                <h2 class="scene-h2 center">The Numbers</h2>
+                <div class="results-row">
+                    <div class="res-card" style="--i:0">
+                        <div class="res-val green">98.4%</div>
+                        <div class="res-key">Validation Accuracy</div>
+                    </div>
+                    <div class="res-card" style="--i:1">
+                        <div class="res-val">37</div>
+                        <div class="res-key">Sign Classes</div>
+                    </div>
+                    <div class="res-card" style="--i:2">
+                        <div class="res-val orange">~21MB</div>
+                        <div class="res-key">Model Size</div>
+                    </div>
+                    <div class="res-card" style="--i:3">
+                        <div class="res-val blue">&lt;1s</div>
+                        <div class="res-key">Inference Time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 8: Outro -->
+        <div class="wt-scene outro-scene" data-scene="8">
+            <div class="outro-bg-radial"></div>
+            <div class="scene-inner center-center">
+                <div class="outro-logo-mark"></div>
+                <h1 class="outro-title">signyarn!</h1>
+                <p class="outro-sub">Making sign language recognition accessible to everyone.</p>
+                <div class="outro-links">
+                    <a href="/app" class="outro-btn primary">Try the App</a>
+                    <a href="/presentation" class="outro-btn secondary">View Slides</a>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /.wt-scenes -->
+
+    <!-- Bottom nav -->
+    <div class="wt-bottom-nav">
+        <button class="wt-nav-btn" id="wt-prev" onclick="wtPrev()">&#8592; Prev</button>
+        <div class="wt-dots" id="wt-dots"></div>
+        <button class="wt-nav-btn" id="wt-next" onclick="wtNext()">Next &#8594;</button>
+    </div>
+
+</div><!-- /.wt-wrap -->
+
+<script src="/static/walkthrough.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>signyarn! — Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/presentation.css">
+</head>
+<body>
+
+<div class="deck-wrapper">
+    <!-- Slide Nav Controls -->
+    <div class="deck-controls">
+        <button class="ctrl-btn" id="prev-btn" onclick="changeSlide(-1)">&#8592;</button>
+        <span class="slide-counter"><span id="cur-num">1</span> / <span id="total-num">9</span></span>
+        <button class="ctrl-btn" id="next-btn" onclick="changeSlide(1)">&#8594;</button>
+        <a href="/walkthrough" class="ctrl-watch">Watch Demo</a>
+    </div>
+
+    <!-- Sidebar (persistent) -->
+    <div class="deck-sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo-mark"></div>
+            <span class="sidebar-logo-text">signyarn!</span>
+        </div>
+        <div class="sidebar-section-label">Overview</div>
+        <div class="sidebar-nav" id="sidebar-nav">
+            <div class="snav-item active" data-slide="0">Introduction</div>
+            <div class="snav-item" data-slide="1">The Problem</div>
+            <div class="snav-item" data-slide="2">How It Works</div>
+        </div>
+        <div class="sidebar-section-label">Architecture</div>
+        <div class="sidebar-nav">
+            <div class="snav-item" data-slide="3">The Model</div>
+            <div class="snav-item" data-slide="4">Web Application</div>
+            <div class="snav-item" data-slide="5">Training Pipeline</div>
+        </div>
+        <div class="sidebar-section-label">Results</div>
+        <div class="sidebar-nav">
+            <div class="snav-item" data-slide="6">Tech Stack</div>
+            <div class="snav-item" data-slide="7">Results</div>
+            <div class="snav-item" data-slide="8">Closing</div>
+        </div>
+        <div class="sidebar-version">v1.0.0 &bull; 2026</div>
+    </div>
+
+    <!-- Main Slide Viewport -->
+    <div class="deck-main">
+        <div class="slides-container" id="slides-container">
+
+            <!-- Slide 1: Title -->
+            <div class="slide active" data-index="0">
+                <div class="slide-eyebrow">Project Overview</div>
+                <h1 class="slide-title title-hero">signyarn!</h1>
+                <p class="slide-subtitle">ASL Sign Language Recognition — AI that reads hand signs in real time.</p>
+                <div class="code-pill">
+                    <span class="pill-method get">MODEL</span>
+                    <span class="pill-path">MobileNetV2 &nbsp;&bull;&nbsp; 37 classes &nbsp;&bull;&nbsp; 98.4% accuracy</span>
+                </div>
+                <div class="slide-meta-row">
+                    <div class="meta-stat">
+                        <div class="meta-val">98.4%</div>
+                        <div class="meta-key">Accuracy</div>
+                    </div>
+                    <div class="meta-stat">
+                        <div class="meta-val">37</div>
+                        <div class="meta-key">Classes</div>
+                    </div>
+                    <div class="meta-stat">
+                        <div class="meta-val">87k+</div>
+                        <div class="meta-key">Training Images</div>
+                    </div>
+                    <div class="meta-stat">
+                        <div class="meta-val">CPU</div>
+                        <div class="meta-key">Runs On</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: The Problem -->
+            <div class="slide" data-index="1">
+                <div class="slide-eyebrow">Motivation</div>
+                <h1 class="slide-title">The Problem</h1>
+                <p class="slide-subtitle">ASL is used by millions — but real-time sign recognition requires expensive specialized hardware or complex setups.</p>
+                <div class="step-list">
+                    <div class="step-row">
+                        <div class="step-num step-blue">!</div>
+                        <div class="step-body">
+                            <div class="step-title">High barrier to entry</div>
+                            <div class="step-desc">Existing solutions need specialized cameras, gloves, or proprietary hardware.</div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-num step-green">!</div>
+                        <div class="step-body">
+                            <div class="step-title">No accessible web tools</div>
+                            <div class="step-desc">Most ASL tools are offline desktop apps with steep learning curves.</div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-num step-orange">&#10003;</div>
+                        <div class="step-body">
+                            <div class="step-title">signyarn! makes it accessible</div>
+                            <div class="step-desc">Upload a photo, get an instant classification — no special hardware needed.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: How It Works -->
+            <div class="slide" data-index="2">
+                <div class="slide-eyebrow">System Design</div>
+                <h1 class="slide-title">How It Works</h1>
+                <p class="slide-subtitle">Four stages from image to prediction.</p>
+                <div class="pipeline-row">
+                    <div class="pipeline-step">
+                        <div class="pstep-num">01</div>
+                        <div class="pstep-label">Image Input</div>
+                        <div class="pstep-desc">User uploads or captures a hand sign photo via the browser</div>
+                    </div>
+                    <div class="pipeline-arrow">&#8594;</div>
+                    <div class="pipeline-step">
+                        <div class="pstep-num">02</div>
+                        <div class="pstep-label">Feature Extraction</div>
+                        <div class="pstep-desc">MobileNetV2 backbone extracts visual features from 224×224 input</div>
+                    </div>
+                    <div class="pipeline-arrow">&#8594;</div>
+                    <div class="pipeline-step">
+                        <div class="pstep-num">03</div>
+                        <div class="pstep-label">Classification</div>
+                        <div class="pstep-desc">Softmax classifier outputs class label and confidence score</div>
+                    </div>
+                    <div class="pipeline-arrow">&#8594;</div>
+                    <div class="pipeline-step">
+                        <div class="pstep-num">04</div>
+                        <div class="pstep-label">Result Display</div>
+                        <div class="pstep-desc">Prediction shown with ASL reference description and confidence %</div>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <span class="cb-key">POST</span> <span class="cb-path">/predict</span> <span class="cb-comment"># returns class_name, confidence, reference</span>
+                </div>
+            </div>
+
+            <!-- Slide 4: The Model -->
+            <div class="slide" data-index="3">
+                <div class="slide-eyebrow">ML Architecture</div>
+                <h1 class="slide-title">The Model</h1>
+                <p class="slide-subtitle">Transfer learning on a battle-tested backbone.</p>
+                <div class="two-col">
+                    <div class="col-left">
+                        <div class="spec-table">
+                            <div class="spec-row">
+                                <span class="spec-key">Architecture</span>
+                                <span class="spec-val spec-blue">MobileNetV2</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-key">Training Strategy</span>
+                                <span class="spec-val">Transfer learning</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-key">Dataset</span>
+                                <span class="spec-val">Kaggle ASL Dataset</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-key">Training Images</span>
+                                <span class="spec-val spec-green">87,000+</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-key">Classes</span>
+                                <span class="spec-val">A–Z, 0–9, DEL, SPACE, NOTHING</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-key">Input Size</span>
+                                <span class="spec-val spec-orange">224 × 224</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-key">Validation Accuracy</span>
+                                <span class="spec-val spec-green">98.4%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-right">
+                        <div class="arch-card">
+                            <div class="arch-label">Model Output Shape</div>
+                            <div class="code-block-inner">
+                                <div><span class="cb-key">"class_name"</span>: <span class="cb-str">"A"</span>,</div>
+                                <div><span class="cb-key">"confidence"</span>: <span class="cb-num">97.3</span>,</div>
+                                <div><span class="cb-key">"reference"</span>: <span class="cb-str">"Thumb on side of fist"</span></div>
+                            </div>
+                        </div>
+                        <div class="big-stat-card">
+                            <div class="bstat-val">98.4%</div>
+                            <div class="bstat-key">Validation Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Web Application -->
+            <div class="slide" data-index="4">
+                <div class="slide-eyebrow">Product</div>
+                <h1 class="slide-title">Web Application</h1>
+                <p class="slide-subtitle">Two core features — accessible from any browser.</p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-method post">POST</div>
+                        <div class="feature-endpoint">/predict</div>
+                        <div class="feature-title">Upload &amp; Classify</div>
+                        <div class="feature-desc">Drop any hand sign photo. The model returns the predicted letter with confidence score and a plain-English description of the hand shape.</div>
+                        <div class="feature-tag">Instant &bull; Any image &bull; CPU inference</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-method get">POST</div>
+                        <div class="feature-endpoint">/get_sign_images</div>
+                        <div class="feature-title">Word to Sign</div>
+                        <div class="feature-desc">Type any word. The app looks up each letter in the dataset and returns the corresponding ASL reference image sequence.</div>
+                        <div class="feature-tag">Full alphabet &bull; 0–9 &bull; SPACE &bull; DEL</div>
+                    </div>
+                </div>
+                <div class="code-pill" style="margin-top: 3vh;">
+                    <span class="pill-method get">ROUTE</span>
+                    <span class="pill-path">/app &nbsp;&#8594;&nbsp; Landing at / &nbsp;&#8594;&nbsp; ASL Translator</span>
+                </div>
+            </div>
+
+            <!-- Slide 6: Training Pipeline -->
+            <div class="slide" data-index="5">
+                <div class="slide-eyebrow">ML Engineering</div>
+                <h1 class="slide-title">Training Pipeline</h1>
+                <p class="slide-subtitle">Reproducible end-to-end training with automated dataset management.</p>
+                <div class="step-list">
+                    <div class="step-row">
+                        <div class="step-num step-blue">1</div>
+                        <div class="step-body">
+                            <div class="step-title">Dataset Download</div>
+                            <div class="step-desc">Automated via <span class="mono">kagglehub</span> — fetches the Kaggle ASL dataset directly into <span class="mono">data/</span></div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-num step-green">2</div>
+                        <div class="step-body">
+                            <div class="step-title">Data Augmentation</div>
+                            <div class="step-desc">Random flips, rotations, and color jitter applied per batch to improve generalization</div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-num step-orange">3</div>
+                        <div class="step-body">
+                            <div class="step-title">Training with Early Stopping</div>
+                            <div class="step-desc">Patience of 10 epochs &bull; Step LR scheduler &bull; Checkpoints saved every epoch</div>
+                        </div>
+                    </div>
+                    <div class="step-row">
+                        <div class="step-num step-blue">4</div>
+                        <div class="step-body">
+                            <div class="step-title">Best Model Selection</div>
+                            <div class="step-desc"><span class="mono">best_model.pt</span> auto-saved at peak validation accuracy — loaded by the web app at startup</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Tech Stack -->
+            <div class="slide" data-index="6">
+                <div class="slide-eyebrow">Engineering</div>
+                <h1 class="slide-title">Tech Stack</h1>
+                <p class="slide-subtitle">Purpose-built with production-grade ML tooling.</p>
+                <div class="stack-grid">
+                    <div class="stack-group">
+                        <div class="stack-group-label">Backend</div>
+                        <div class="stack-items">
+                            <span class="stack-tag blue">Python</span>
+                            <span class="stack-tag blue">Flask</span>
+                            <span class="stack-tag blue">PyTorch</span>
+                            <span class="stack-tag blue">torchvision</span>
+                        </div>
+                    </div>
+                    <div class="stack-group">
+                        <div class="stack-group-label">Machine Learning</div>
+                        <div class="stack-items">
+                            <span class="stack-tag green">MobileNetV2</span>
+                            <span class="stack-tag green">torchmetrics</span>
+                            <span class="stack-tag green">scikit-learn</span>
+                            <span class="stack-tag green">kagglehub</span>
+                        </div>
+                    </div>
+                    <div class="stack-group">
+                        <div class="stack-group-label">Frontend</div>
+                        <div class="stack-items">
+                            <span class="stack-tag orange">HTML</span>
+                            <span class="stack-tag orange">CSS</span>
+                            <span class="stack-tag orange">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="stack-group">
+                        <div class="stack-group-label">DevOps &amp; Tooling</div>
+                        <div class="stack-items">
+                            <span class="stack-tag purple">TensorBoard</span>
+                            <span class="stack-tag purple">YAML config</span>
+                            <span class="stack-tag purple">Pillow</span>
+                            <span class="stack-tag purple">OpenCV</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Results -->
+            <div class="slide" data-index="7">
+                <div class="slide-eyebrow">Performance</div>
+                <h1 class="slide-title">Results</h1>
+                <p class="slide-subtitle">Strong accuracy at a lightweight footprint.</p>
+                <div class="results-grid">
+                    <div class="result-card big">
+                        <div class="result-val green">98.4%</div>
+                        <div class="result-key">Validation Accuracy</div>
+                        <div class="result-dot green"></div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-val">37</div>
+                        <div class="result-key">Sign Classes</div>
+                        <div class="result-sub">A–Z + 0–9 + DEL, SPACE, NOTHING</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-val orange">~21MB</div>
+                        <div class="result-key">Model Size</div>
+                        <div class="result-sub">Runs fully on CPU — no GPU required</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-val blue">&lt;1s</div>
+                        <div class="result-key">Inference Time</div>
+                        <div class="result-sub">Sub-second on standard hardware</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Closing -->
+            <div class="slide closing-slide" data-index="8">
+                <div class="closing-bg-radial"></div>
+                <div class="closing-logo-mark"></div>
+                <h1 class="slide-title closing-title">signyarn!</h1>
+                <p class="slide-subtitle closing-sub">Making sign language recognition accessible to everyone.</p>
+                <div class="closing-pills">
+                    <div class="cpill"><span class="cpill-dot green"></span>Open-source</div>
+                    <div class="cpill"><span class="cpill-dot orange"></span>Lightweight</div>
+                    <div class="cpill"><span class="cpill-dot blue"></span>Ready to use</div>
+                </div>
+                <a href="/app" class="closing-cta">Try the App</a>
+                <div class="closing-foot">IT Elective Project &bull; 2026</div>
+            </div>
+
+        </div><!-- /.slides-container -->
+
+        <!-- Footer bar -->
+        <div class="slide-footer">
+            <span class="footer-slide-num" id="footer-slide-num">01</span>
+            <span class="footer-brand">signyarn! &mdash; ASL Sign Language Recognition</span>
+        </div>
+    </div><!-- /.deck-main -->
+</div><!-- /.deck-wrapper -->
+
+<script src="/static/presentation.js"></script>
+</body>
+</html>
