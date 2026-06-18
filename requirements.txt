@@ -10,3 +10,16 @@ seaborn
 scikit-learn
 pyyaml
 tensorboard
+flask
+numpy
+pillow
+pyyaml
+tqdm
+flask
+matplotlib
+numpy
+pillow
+pyyaml
+scikit-learn
+seaborn
+tqdm
