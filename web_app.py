@@ -158,6 +158,11 @@ def presentation():
 def walkthrough():
     return render_template('walkthrough.html')
 
+@app.route('/slides')
+def slides():
+    """Full-screen ML analysis slide deck presentation"""
+    return render_template('slides.html')
+
 @app.route('/stats')
 def stats():
     """Statistical analysis and ML overview page"""
