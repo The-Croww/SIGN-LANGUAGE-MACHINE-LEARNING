@@ -158,6 +158,11 @@ def presentation():
 def walkthrough():
     return render_template('walkthrough.html')
 
+@app.route('/stats')
+def stats():
+    """Statistical analysis and ML overview page"""
+    return render_template('stats.html')
+
 @app.route('/app')
 def app_page():
     """Main application page — the ASL translator"""
