@@ -1,20 +1,20 @@
 /* =============================================
-   CSS VARIABLES — Gender-Neutral Palette
+   CSS VARIABLES — Updated Palette
    ============================================= */
 :root {
-    --bg-cream:     #F5F0E8;
-    --bg-sage:      #B8C5B9;
-    --bg-sand:      #D4A373;
-    --bg-gold:      #E9C46A;
-    --bg-lavender:  #C9B1D4;
-    --text-dark:    #2D2D2D;
-    --text-mid:     #5A5A5A;
-    --text-light:   #8A8A8A;
+    --bg-cream:     #F5F5F5;
+    --bg-sage:      #F2EAD3;
+    --bg-sand:      #DFD7BF;
+    --bg-gold:      #3F2305;
+    --bg-lavender:  #DFD7BF;
+    --text-dark:    #3F2305;
+    --text-mid:     #3F2305;
+    --text-light:   #5a4a3a;
     --white:        #FFFFFF;
     --card-bg:      #FFFFFF;
-    --border:       #E0DCD5;
-    --accent-green: #7C9885;
-    --shadow:       rgba(45, 45, 45, 0.08);
+    --border:       #DFD7BF;
+    --accent-green: #3F2305;
+    --shadow:       rgba(63, 35, 5, 0.08);
 }
 
 /* =============================================
@@ -27,17 +27,24 @@
 }
 
 body {
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: normal;
     background: var(--bg-cream);
     color: var(--text-dark);
     min-height: 100vh;
+    letter-spacing: -1px;
+}
+
+p {
+    letter-spacing: -1px;
+    /* normal paragraph spacing — no extra margins beyond default */
 }
 
 /* =============================================
    APP HEADER
    ============================================= */
 .app-header {
-    background: var(--white);
+    background: var(--bg-cream);
     padding: 16px 40px;
     display: flex;
     justify-content: space-between;
@@ -51,7 +58,7 @@ body {
 .app-logo {
     font-size: 24px;
     font-weight: 700;
-    color: var(--text-dark);
+    color: var(--bg-gold);
     text-decoration: none;
     letter-spacing: -1px;
 }
@@ -59,6 +66,7 @@ body {
 .app-meta {
     color: var(--text-light);
     font-size: 13px;
+    letter-spacing: -1px;
 }
 
 /* =============================================
@@ -74,7 +82,7 @@ body {
    CARDS
    ============================================= */
 .card {
-    background: var(--card-bg);
+    background: var(--light-beige);
     border: 1.5px solid var(--border);
     border-radius: 20px;
     padding: 28px;
@@ -125,7 +133,7 @@ body {
 
 .text-input:focus {
     border-color: var(--accent-green);
-    box-shadow: 0 0 0 4px rgba(124, 152, 133, 0.15);
+    box-shadow: 0 0 0 4px rgba(63, 35, 5, 0.15);
 }
 
 .text-input::placeholder {
@@ -147,6 +155,7 @@ body {
     cursor: pointer;
     transition: all 0.25s ease;
     font-family: inherit;
+    letter-spacing: -1px;
 }
 
 .btn-blue {
@@ -157,7 +166,7 @@ body {
 .btn-blue:hover {
     background: var(--bg-sand);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(212, 163, 115, 0.3);
+    box-shadow: 0 6px 20px rgba(223, 215, 191, 0.3);
 }
 
 .btn-green {
@@ -166,9 +175,9 @@ body {
 }
 
 .btn-green:hover {
-    background: #6a8573;
+    background: #5a3a1a;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(124, 152, 133, 0.3);
+    box-shadow: 0 6px 20px rgba(63, 35, 5, 0.3);
 }
 
 /* =============================================
@@ -197,6 +206,7 @@ body {
     font-weight: 700;
     color: var(--text-dark);
     transition: all 0.2s ease;
+    letter-spacing: -1px;
 }
 
 .preview-box:hover {
@@ -237,11 +247,12 @@ body {
     flex: 1;
     min-width: 200px;
     background: var(--bg-cream);
+    letter-spacing: -1px;
 }
 
 .upload-box:hover {
     border-color: var(--accent-green);
-    background: #f0ebe2;
+    background: #F2EAD3;
 }
 
 .upload-box input {
@@ -279,12 +290,14 @@ body {
     font-weight: 700;
     color: var(--text-dark);
     margin-top: 10px;
+    letter-spacing: -1px;
 }
 
 .conf-small {
-    color: var(--bg-sand);
+    color: var(--bg-gold);
     font-size: 14px;
     font-weight: 600;
+    letter-spacing: -1px;
 }
 
 /* =============================================
@@ -324,6 +337,7 @@ body {
     flex-shrink: 0;
     animation: fadeSlide 0.4s ease;
     transition: all 0.3s ease;
+    letter-spacing: -1px;
 }
 
 @keyframes fadeSlide {
@@ -348,6 +362,7 @@ body {
     color: var(--text-light);
     margin-bottom: 8px;
     font-weight: 500;
+    letter-spacing: -1px;
 }
 
 .asl-img-container {
@@ -379,6 +394,7 @@ body {
     padding: 6px 16px;
     display: inline-block;
     margin-bottom: 8px;
+    letter-spacing: -1px;
 }
 
 .asl-ref {
@@ -389,6 +405,7 @@ body {
     padding: 10px;
     border-radius: 10px;
     min-height: 44px;
+    letter-spacing: -1px;
 }
 
 .asl-conf {
@@ -396,10 +413,11 @@ body {
     color: var(--accent-green);
     margin-top: 10px;
     font-weight: 600;
+    letter-spacing: -1px;
 }
 
 .asl-conf.low {
-    color: var(--bg-sand);
+    color: var(--bg-gold);
 }
 
 .asl-conf.none {
@@ -423,6 +441,7 @@ body {
 .empty-state {
     text-align: center;
     padding: 60px 20px;
+    letter-spacing: -1px;
 }
 
 .empty-icon {
@@ -434,6 +453,7 @@ body {
 .empty-text {
     font-size: 18px;
     color: var(--text-light);
+    letter-spacing: -1px;
 }
 
 /* =============================================
@@ -443,6 +463,7 @@ body {
     text-align: center;
     padding: 40px;
     color: var(--accent-green);
+    letter-spacing: -1px;
 }
 
 .spinner {
@@ -474,12 +495,14 @@ body {
     margin-top: 18px;
     flex-wrap: wrap;
     gap: 12px;
+    letter-spacing: -1px;
 }
 
 .word-label {
     color: var(--text-mid);
     font-size: 15px;
     font-weight: 500;
+    letter-spacing: -1px;
 }
 
 .word-display {
@@ -495,27 +518,105 @@ body {
    WARNING
    ============================================= */
 .warning {
-    background: #FFF8E1;
-    border: 1.5px solid var(--bg-gold);
+    background: #F2EAD3;
+    border: 1.5px solid #3F2305;
     border-radius: 12px;
     padding: 14px 24px;
-    color: #8B6914;
+    color: #3F2305;
     font-size: 14px;
     margin-bottom: 18px;
     text-align: center;
     font-weight: 500;
+    letter-spacing: -1px;
 }
 
 /* =============================================
    FOOTER
    ============================================= */
-.footer {
+/* ===== FOOTER — Eclipse style with #3F2305 background ===== */
+.footer-eclipse {
+    width: 100%;
+    background: #3F2305;
+    color: var(--white);
+    padding: 60px 40px 30px;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 80px;
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.footer-logo-big {
+    font-size: 120px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--white);
+    line-height: 0.6;
+}
+
+.footer-nav {
+    display: flex;
+    gap: 50px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 130px;
+}
+
+.footer-col footer-desc {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--bg-sand);
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    letter-spacing: -1px;
+}
+
+.footer-col a:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+.footer-col a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     text-align: center;
-    padding: 30px;
-    color: var(--text-light);
-    font-size: 13px;
-    border-top: 1.5px solid var(--border);
-    margin-top: 20px;
+}
+
+.footer-bottom p {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 3px;
+    letter-spacing: -1px;
+}
+
+.footer-bottom p:last-child {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.2);
 }
 
 /* =============================================
@@ -537,6 +638,7 @@ body {
     font-weight: 600;
     border: 1.5px solid var(--border);
     transition: all 0.2s ease;
+    letter-spacing: -1px;
 }
 
 .class-chip:hover {
@@ -589,12 +691,14 @@ body {
 /* Back button */
 .back-btn {
     font-size: 13px;
-    color: var(--text-mid);
+    color: var(--white);
     text-decoration: none;
     padding: 6px 14px;
     border: 1.5px solid var(--border);
     border-radius: 50px;
     transition: all 0.2s ease;
+    letter-spacing: -1px;
+    background: var(--bg-gold);
 }
 .back-btn:hover {
     background: var(--bg-cream);
@@ -621,6 +725,7 @@ body {
     font-family: inherit;
     margin-bottom: -1.5px;
     transition: color 0.2s;
+    letter-spacing: -1px;
 }
 .tab-btn.active {
     color: var(--text-dark);

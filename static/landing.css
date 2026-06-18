@@ -1,15 +1,15 @@
-/* ===== CSS VARIABLES ===== */
+/* ===== CSS VARIABLES (UPDATED COLORS) ===== */
 :root {
-    --bg-cream: #F5F0E8;
-    --bg-sage: #B8C5B9;
-    --bg-sand: #D4A373;
-    --bg-gold: #E9C46A;
-    --bg-lavender: #C9B1D4;
-    --text-dark: #2D2D2D;
-    --text-mid: #5A5A5A;
+    --bg-cream: #F5F5F5;
+    --bg-sage: #F2EAD3;
+    --bg-sand: #DFD7BF;
+    --bg-gold: #3F2305;
+    --bg-lavender: #DFD7BF;
+    --text-dark: #3F2305;
+    --text-mid: #3F2305;
     --white: #FFFFFF;
     --card-bg: #FFFFFF;
-    --border: #E0DCD5;
+    --border: #DFD7BF;
 }
 
 /* ===== RESET ===== */
@@ -24,17 +24,23 @@ html {
 }
 
 body {
-    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: normal;
     background: var(--bg-cream);
     color: var(--text-dark);
     line-height: 1.6;
-    letter-spacing: -0.5px;
+    letter-spacing: -1px;
     width: 100%;
 }
 
 a {
     text-decoration: none;
     color: inherit;
+}
+
+p {
+    letter-spacing: -1px;
+    /* normal paragraph spacing — no extra margins beyond default */
 }
 
 /* ===== NAVIGATION ===== */
@@ -44,7 +50,7 @@ a {
     left: 0;
     width: 100%;
     height: 70px;
-    background: rgba(245, 240, 232, 0.95);
+    background: rgba(245, 245, 245, 0.95);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
@@ -81,6 +87,7 @@ a {
     color: var(--text-mid);
     transition: color 0.2s;
     cursor: pointer;
+    letter-spacing: -1px;
 }
 
 .nav-links a:hover {
@@ -89,11 +96,12 @@ a {
 
 .btn-nav {
     padding: 8px 20px;
-    background: var(--text-dark) !important;
+    background: var(--bg-gold) !important;
     color: var(--white) !important;
     border-radius: 8px;
     font-weight: 600 !important;
     transition: opacity 0.2s !important;
+    letter-spacing: -1px;
 }
 
 .btn-nav:hover {
@@ -123,10 +131,10 @@ a {
 .nav-toggle.active span:nth-child(2) { opacity: 0; }
 .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
-/* ===== HERO — Dark banner like Flow Paint Co ===== */
+/* ===== HERO — Dark banner using #3F2305 ===== */
 .hero {
     width: 100%;
-    background: var(--text-dark);
+    background: #3F2305;
     padding: 80px 40px 60px;
 }
 
@@ -140,7 +148,7 @@ a {
     font-size: 4.5rem;
     font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -3px;
+    letter-spacing: -1px;
     color: var(--white);
     text-align: center;
 }
@@ -156,7 +164,7 @@ a {
     font-size: 1.1rem;
     color: rgba(255,255,255,0.7);
     line-height: 1.7;
-    letter-spacing: 0;
+    letter-spacing: -1px;
     margin-bottom: 32px;
     max-width: 600px;
     margin-left: auto;
@@ -173,11 +181,12 @@ a {
 .btn-primary {
     padding: 14px 32px;
     background: var(--white);
-    color: var(--text-dark);
+    color: #3F2305;
     border-radius: 50px;
     font-weight: 600;
     font-size: 1rem;
     transition: opacity 0.2s;
+    letter-spacing: -1px;
 }
 
 .btn-primary:hover {
@@ -193,6 +202,7 @@ a {
     font-weight: 500;
     font-size: 1rem;
     transition: border-color 0.2s;
+    letter-spacing: -1px;
 }
 
 .btn-secondary:hover {
@@ -218,7 +228,7 @@ a {
 .who-title {
     font-size: 3rem;
     font-weight: 700;
-    letter-spacing: -2px;
+    letter-spacing: -1px;
     color: var(--text-dark);
     flex-shrink: 0;
 }
@@ -229,9 +239,10 @@ a {
     line-height: 1.7;
     max-width: 480px;
     text-align: left;
+    letter-spacing: -1px;
 }
 
-/* ===== WHO CARDS — 3 in a row with colored backgrounds ===== */
+/* ===== WHO CARDS — 3 in a row with palette backgrounds ===== */
 .who-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -248,15 +259,15 @@ a {
 }
 
 .who-card:nth-child(1) {
-    background: var(--bg-sage);
+    background: #F2EAD3;
 }
 
 .who-card:nth-child(2) {
-    background: var(--text-dark);
+    background: #3F2305;
 }
 
 .who-card:nth-child(3) {
-    background: var(--bg-sand);
+    background: #DFD7BF;
 }
 
 .who-card-img {
@@ -292,7 +303,7 @@ a {
     font-size: 1rem;
     font-weight: 700;
     color: var(--text-dark);
-    letter-spacing: -0.5px;
+    letter-spacing: -1px;
 }
 
 .who-role {
@@ -300,13 +311,13 @@ a {
     font-weight: 600;
     color: var(--text-mid);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0px;
 }
 
-/* ===== WHAT WE DO — Dark background, 2 cards side by side ===== */
+/* ===== WHAT WE DO — Dark background #3F2305 ===== */
 .what-we-do {
     width: 100%;
-    background: var(--text-dark);
+    background: #3F2305;
     padding: 80px 40px;
     margin-top: 80px;
 }
@@ -319,7 +330,7 @@ a {
 .what-title {
     font-size: 3rem;
     font-weight: 700;
-    letter-spacing: -2px;
+    letter-spacing: -1px;
     color: var(--white);
     text-align: center;
     margin-bottom: 50px;
@@ -349,7 +360,7 @@ a {
 .what-card-icon {
     width: 48px;
     height: 48px;
-    background: var(--text-dark);
+    background: #3F2305;
     color: var(--white);
     border-radius: 12px;
     display: flex;
@@ -363,16 +374,17 @@ a {
 .what-card h3 {
     font-size: 1.4rem;
     font-weight: 700;
-    color: var(--text-dark);
+    color: #3F2305;
     margin-bottom: 12px;
-    letter-spacing: -0.5px;
+    letter-spacing: -1px;
 }
 
 .what-card p {
     font-size: 0.95rem;
-    color: var(--text-mid);
+    color: #3F2305;
     line-height: 1.7;
     margin-bottom: 24px;
+    letter-spacing: -1px;
 }
 
 .what-tags {
@@ -383,11 +395,11 @@ a {
 
 .what-tags span {
     padding: 6px 14px;
-    background: var(--bg-cream);
+    background: #F2EAD3;
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--text-dark);
+    color: #3F2305;
 }
 
 /* ===== ABOUT ===== */
@@ -408,13 +420,13 @@ a {
 .section-tag {
     display: inline-block;
     padding: 4px 14px;
-    background: var(--bg-sage);
+    background: #F2EAD3;
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--text-dark);
+    color: #3F2305;
     margin-bottom: 16px;
-    letter-spacing: 0;
+    letter-spacing: -1px;
 }
 
 .section-title {
@@ -423,13 +435,14 @@ a {
     letter-spacing: -1px;
     margin-bottom: 24px;
     max-width: 500px;
+    color: #3F2305;
 }
 
 .about-desc {
     font-size: 0.95rem;
-    color: var(--text-mid);
+    color: #3F2305;
     line-height: 1.7;
-    letter-spacing: 0;
+    letter-spacing: -1px;
     margin-bottom: 16px;
 }
 
@@ -442,17 +455,17 @@ a {
 
 .tech-tag {
     padding: 6px 16px;
-    background: var(--bg-sage);
+    background: #DFD7BF;
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--text-dark);
-    letter-spacing: 0;
+    color: #3F2305;
+    letter-spacing: -1px;
 }
 
 .model-card {
     background: var(--card-bg);
-    border: 1px solid var(--border);
+    border: 1px solid #DFD7BF;
     border-radius: 20px;
     padding: 32px;
 }
@@ -462,13 +475,13 @@ a {
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--text-mid);
+    color: #3F2305;
     margin-bottom: 24px;
 }
 
 .model-metric {
     padding: 16px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #DFD7BF;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -482,19 +495,20 @@ a {
     font-size: 1.6rem;
     font-weight: 700;
     letter-spacing: -1px;
+    color: #3F2305;
 }
 
 .model-metric-key {
     font-size: 0.8rem;
-    color: var(--text-mid);
+    color: #3F2305;
     font-weight: 500;
-    letter-spacing: 0;
+    letter-spacing: -1px;
 }
 
-/* ===== FOOTER — Eclipse style ===== */
+/* ===== FOOTER — Eclipse style with #3F2305 background ===== */
 .footer-eclipse {
     width: 100%;
-    background: var(--text-dark);
+    background: #3F2305;
     color: var(--white);
     padding: 60px 40px 30px;
 }
@@ -517,7 +531,7 @@ a {
 .footer-logo-big {
     font-size: 120px;
     font-weight: 700;
-    letter-spacing: -1.5px;
+    letter-spacing: -1px;
     color: var(--white);
     line-height: 0.6;
 }
@@ -545,6 +559,7 @@ a {
     cursor: pointer;
     padding: 10px 0;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
+    letter-spacing: -1px;
 }
 
 .footer-col a:first-child {
@@ -568,6 +583,7 @@ a {
     font-size: 12px;
     color: rgba(255, 255, 255, 0.35);
     margin-bottom: 3px;
+    letter-spacing: -1px;
 }
 
 .footer-bottom p:last-child {
@@ -616,9 +632,9 @@ a {
         left: 0;
         right: 0;
         flex-direction: column;
-        background: var(--bg-cream);
+        background: #F5F5F5;
         padding: 24px 40px;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid #DFD7BF;
         gap: 20px;
         transform: translateY(-100%);
         opacity: 0;
