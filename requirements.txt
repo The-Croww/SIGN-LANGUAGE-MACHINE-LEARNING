@@ -23,3 +23,14 @@ pyyaml
 scikit-learn
 seaborn
 tqdm
+flask
+numpy
+pillow
+pyyaml
+flask
+numpy
+pillow
+pyyaml
+scikit-learn
+torch
+torchvision
