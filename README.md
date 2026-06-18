@@ -1,234 +1,342 @@
-================================================================================
-🤟 ASL SIGN LANGUAGE RECOGNITION
-================================================================================
+# 🤟 ASL Sign Language Recognition
 
-A complete machine learning web application that recognizes American Sign 
-Language (ASL) alphabet from images.
+A complete machine learning web application that recognizes **American Sign Language (ASL)** alphabet signs from images using deep learning.
 
-Features:
-- Upload any sign image to get a prediction
-- Type a word → See all ASL sign images displayed in a row
-- Text-to-speech to speak spelled words
-- 98.4% accuracy on 37 ASL classes
-- Modern web interface (runs in browser)
+---
 
-================================================================================
-📋 REQUIREMENTS
-================================================================================
+## ✨ Features
 
-Before you start, make sure you have these installed:
+* 📷 Upload an ASL sign image and get predictions instantly
+* 🔤 Type a word and display all corresponding ASL sign images
+* 🔊 Text-to-speech support for spelled words
+* 🎯 Achieves **98.4% accuracy** on **37 ASL classes**
+* 🌐 Modern browser-based web interface
+* ⚡ Powered by PyTorch and Flask
 
-1. Python 3.10 or 3.11
-   Download: https://www.python.org/downloads/
+---
 
-2. pip (comes with Python automatically)
+## 📸 Demo
 
-================================================================================
-🚀 QUICK START (5 STEPS)
-================================================================================
+| Feature          | Preview                                |
+| ---------------- | -------------------------------------- |
+| Image Prediction | Upload an image and classify ASL signs |
+| Word to ASL      | Convert words into sign sequences      |
+| Speech Output    | Hear spelled words with text-to-speech |
 
-STEP 1: COPY PROJECT FILES
---------------------------
-Copy all project files to your computer. Keep the folder structure intact.
+---
 
-STEP 2: INSTALL PYTHON PACKAGES
--------------------------------
-Open your terminal/command prompt and run:
+# 📋 Requirements
 
-    cd sign-lang-project
-    pip install -r requirements.txt
+Before starting, install the following:
 
-Packages installed:
-- torch (PyTorch)
-- torchvision
-- flask (web server)
-- kagglehub (dataset downloader)
-- pillow (image handling)
-- numpy
-- scikit-learn
-- pyyaml
-- tqdm
-- matplotlib
-- seaborn
+* Python **3.10** or **3.11**
+* pip (included with Python)
 
-STEP 3: DOWNLOAD THE DATASET
-----------------------------
-Run this command to download the ASL dataset:
+### Download Python
 
-    python main.py --mode download
+https://www.python.org/downloads/
 
-This will download ~2,515 ASL sign images (37 classes) into the data/ folder.
+---
 
-STEP 4: TRAIN THE MODEL
------------------------
-Run this command to train the machine learning model:
+# 🚀 Quick Start
 
-    python main.py --mode train
+## 1️⃣ Clone or Copy the Project
 
-Expected training time:
-- With GPU: 3-5 minutes
-- With CPU: 30-45 minutes
+```bash
+git clone <your-repo-url>
+cd sign-lang-project
+```
 
-After training, you will see:
-    Test Accuracy: 98.4%
-    Best model saved: models/best_model.pt
+---
 
-STEP 5: RUN THE WEB APP
------------------------
-Start the web application:
+## 2️⃣ Install Dependencies
 
-    python web_app.py
+```bash
+pip install -r requirements.txt
+```
 
-Then open your browser and go to:
+### Installed Packages
 
-    http://127.0.0.1:5000
+* torch
+* torchvision
+* flask
+* kagglehub
+* pillow
+* numpy
+* scikit-learn
+* pyyaml
+* tqdm
+* matplotlib
+* seaborn
 
-================================================================================
-📁 PROJECT STRUCTURE
-================================================================================
+---
 
+## 3️⃣ Download the Dataset
+
+```bash
+python main.py --mode download
+```
+
+This downloads approximately **2,515 ASL images** across **37 classes** into the `data/` folder.
+
+---
+
+## 4️⃣ Train the Model
+
+```bash
+python main.py --mode train
+```
+
+### Expected Training Time
+
+| Hardware | Time          |
+| -------- | ------------- |
+| GPU      | 3–5 minutes   |
+| CPU      | 30–45 minutes |
+
+### Output
+
+```bash
+Test Accuracy: 98.4%
+Best model saved: models/best_model.pt
+```
+
+---
+
+## 5️⃣ Run the Web Application
+
+```bash
+python web_app.py
+```
+
+Open your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+---
+
+# 📁 Project Structure
+
+```text
 sign-lang-project/
-├── web_app.py           ← Web application (runs on port 5000)
-├── main.py              ← CLI tool (download, train, evaluate, predict)
-├── requirements.txt     ← List of Python packages
+│
+├── web_app.py                 # Flask web application
+├── main.py                    # CLI tool
+├── requirements.txt           # Python dependencies
+│
 ├── configs/
-│   └── config.yaml      ← Hyperparameters for training
+│   └── config.yaml            # Training configuration
+│
 ├── src/
 │   ├── __init__.py
-│   ├── dataset.py       ← Data loading & augmentation
-│   ├── model.py         ← Neural network architecture
-│   ├── train.py         ← Training loop
-│   ├── evaluate.py      ← Evaluation & metrics
-│   ├── predict.py       ← Inference script
+│   ├── dataset.py             # Data loading & augmentation
+│   ├── model.py               # Neural network architecture
+│   ├── train.py               # Training pipeline
+│   ├── evaluate.py            # Evaluation metrics
+│   ├── predict.py             # Prediction/inference
 │   └── download_dataset.py
+│
 ├── templates/
-│   └── index.html       ← HTML for web app
+│   └── index.html             # Web UI template
+│
 ├── static/
-│   ├── style.css        ← CSS styles
-│   └── script.js        ← JavaScript
+│   ├── style.css              # Frontend styles
+│   └── script.js              # Frontend JavaScript
+│
 ├── models/
-│   └── best_model.pt    ← Trained model (created after training)
-├── data/                ← Dataset images (created after download)
-│   ├── A/               ← Images of letter A
-│   ├── B/               ← Images of letter B
-│   └── ... (37 folders)
-└── logs/                ← TensorBoard training logs
+│   └── best_model.pt          # Trained model
+│
+├── data/                      # Downloaded dataset
+│   ├── A/
+│   ├── B/
+│   └── ...
+│
+└── logs/                      # TensorBoard logs
+```
 
-================================================================================
-🎯 AVAILABLE COMMANDS
-================================================================================
+---
 
-Download dataset:
-    python main.py --mode download
+# 🎯 Available Commands
 
-Train model:
-    python main.py --mode train
+## Download Dataset
 
-Evaluate model:
-    python main.py --mode evaluate --model models/best_model.pt
+```bash
+python main.py --mode download
+```
 
-Predict a single image:
-    python main.py --mode predict --model models/best_model.pt --image path/to/image.jpg
+## Train Model
 
-Run everything (download + train + evaluate):
-    python main.py --mode full
+```bash
+python main.py --mode train
+```
 
-Run web app:
-    python web_app.py
+## Evaluate Model
 
-================================================================================
-🔧 CONFIGURATION
-================================================================================
+```bash
+python main.py --mode evaluate --model models/best_model.pt
+```
 
-Edit configs/config.yaml to change training settings:
+## Predict a Single Image
 
-    train:
-      batch_size: 32          # Increase for faster training
-      epochs: 50              # Decrease for quicker tests
-      learning_rate: 0.001    # Adjust learning speed
+```bash
+python main.py --mode predict --model models/best_model.pt --image path/to/image.jpg
+```
 
-    model:
-      name: "mobilenet_v2"    # Can also use: resnet18, efficientnet_b0
-      num_classes: 37         # Number of ASL signs
-      pretrained: true        # Use pre-trained weights
+## Run Full Pipeline
 
-================================================================================
-📊 MODEL PERFORMANCE
-================================================================================
+```bash
+python main.py --mode full
+```
 
-    Test Accuracy: 98.41%
-    Test F1 Score: 0.9838
-    Number of Classes: 37
-    Training Images: 1,761
-    Validation Images: 377
-    Test Images: 377
+## Launch Web App
 
-================================================================================
-⚠️ TROUBLESHOOTING
-================================================================================
+```bash
+python web_app.py
+```
 
-PROBLEM: "Module not found" error
-SOLUTION: Run this:
-    pip install -r requirements.txt
+---
 
-PROBLEM: "Dataset not found" error
-SOLUTION: Run this first:
-    python main.py --mode download
+# ⚙️ Configuration
 
-PROBLEM: Webcam not working
-SOLUTION:
-    - Allow camera access in your browser
-    - Make sure no other app is using the camera
-    - Try Chrome or Edge browser
+Modify training settings in:
 
-PROBLEM: Training is too slow
-SOLUTION:
-    - If you have an NVIDIA GPU, install CUDA
-    - Or reduce epochs in config.yaml:
-        train:
-          epochs: 10
+```text
+configs/config.yaml
+```
 
-PROBLEM: Model accuracy is low
-SOLUTION:
-    - Increase training epochs
-    - Increase batch size
-    - Make sure dataset downloaded correctly
-    - Check num_classes in config matches actual classes
+Example:
 
-================================================================================
-🔄 UPDATING THE MODEL
-================================================================================
+```yaml
+train:
+  batch_size: 32
+  epochs: 50
+  learning_rate: 0.001
 
-To train a new model:
-    1. Delete models/best_model.pt
-    2. Run: python main.py --mode train
-    3. New model will be saved automatically
+model:
+  name: "mobilenet_v2"
+  num_classes: 37
+  pretrained: true
+```
 
-To change the dataset:
-    1. Update dataset_name in configs/config.yaml
-    2. Delete the old data/ folder
-    3. Run: python main.py --mode download
+### Supported Models
 
-================================================================================
-📚 TECHNOLOGIES USED
-================================================================================
+* MobileNetV2
+* ResNet18
+* EfficientNet-B0
 
-    Python         - Programming language
-    PyTorch        - Deep learning framework
-    Torchvision    - Pre-trained models & transforms
-    Flask          - Web application framework
-    HTML/CSS/JS    - Frontend interface
-    MobileNetV2    - Pre-trained CNN architecture
-    Transfer Learning - Using pre-trained weights
+---
 
-================================================================================
-COPY-PASTE QUICK REFERENCE
-================================================================================
+# 📊 Model Performance
 
-# Navigate to project folder
+| Metric            | Score  |
+| ----------------- | ------ |
+| Test Accuracy     | 98.41% |
+| F1 Score          | 0.9838 |
+| Classes           | 37     |
+| Training Images   | 1,761  |
+| Validation Images | 377    |
+| Test Images       | 377    |
+
+---
+
+# 🧠 Technologies Used
+
+| Technology        | Purpose                        |
+| ----------------- | ------------------------------ |
+| Python            | Programming Language           |
+| PyTorch           | Deep Learning Framework        |
+| Torchvision       | Pretrained Models & Transforms |
+| Flask             | Backend Web Framework          |
+| HTML/CSS/JS       | Frontend Interface             |
+| MobileNetV2       | CNN Architecture               |
+| Transfer Learning | Faster & Better Training       |
+
+---
+
+# ⚠️ Troubleshooting
+
+## Module Not Found Error
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Dataset Not Found
+
+```bash
+python main.py --mode download
+```
+
+---
+
+## Webcam Not Working
+
+* Allow camera access in your browser
+* Ensure no other app is using the webcam
+* Use Chrome or Edge browser
+
+---
+
+## Training Is Too Slow
+
+### Option 1 — Use GPU with CUDA
+
+Install NVIDIA CUDA support.
+
+### Option 2 — Reduce Epochs
+
+```yaml
+train:
+  epochs: 10
+```
+
+---
+
+## Low Model Accuracy
+
+Try the following:
+
+* Increase training epochs
+* Increase batch size
+* Verify dataset download completed correctly
+* Ensure `num_classes` matches dataset classes
+
+---
+
+# 🔄 Updating the Model
+
+## Retrain the Model
+
+```bash
+rm models/best_model.pt
+python main.py --mode train
+```
+
+---
+
+## Change the Dataset
+
+1. Update `dataset_name` in `configs/config.yaml`
+2. Delete the `data/` folder
+3. Run:
+
+```bash
+python main.py --mode download
+```
+
+---
+
+# 📌 Quick Reference
+
+```bash
+# Navigate to project
 cd sign-lang-project
 
-# Install all packages
+# Install dependencies
 pip install -r requirements.txt
 
 # Download dataset
@@ -239,8 +347,35 @@ python main.py --mode train
 
 # Run web app
 python web_app.py
+```
 
-# Open browser
+Open:
+
+```text
 http://127.0.0.1:5000
+```
 
-================================================================================
+---
+
+# ⭐ Future Improvements
+
+* 🎥 Real-time webcam recognition
+* 📱 Mobile-responsive UI
+* 🌍 Support for multiple sign languages
+* ☁️ Cloud deployment
+* 📊 Live prediction confidence charts
+
+---
+
+# 📄 License
+
+This project is open-source and available under the MIT License.
+
+---
+
+# 🙌 Acknowledgements
+
+* PyTorch
+* Flask
+* Kaggle Dataset Contributors
+* Open-source ML community
