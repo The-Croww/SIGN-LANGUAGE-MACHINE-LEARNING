@@ -58,6 +58,65 @@
     #nav-next { right: 0; background: linear-gradient(to left, rgba(255,255,255,0.06), transparent); }
     #nav-prev:hover, #nav-next:hover { opacity: 1; }
 
+    /* ── Export button ── */
+    #export-btn {
+      position: fixed;
+      top: 16px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      background: #0A1628;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 18px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.25s;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    #export-btn:hover { opacity: 1 !important; background: #1a2d4a; }
+    #deck-wrapper:hover #export-btn,
+    body:hover #export-btn { opacity: 0.55; }
+
+    /* ── Print / PDF export ── */
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+      body {
+        background: #fff !important;
+        overflow: visible !important;
+        height: auto !important;
+        display: block !important;
+      }
+
+      #export-btn, #nav-prev, #nav-next, #progress-bar, #slide-counter { display: none !important; }
+
+      #deck-wrapper {
+        position: static !important;
+        width: 16in !important;
+        height: 9in !important;
+        max-width: none !important;
+        max-height: none !important;
+      }
+
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        width: 16in !important;
+        height: 9in !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden !important;
+      }
+    }
+
     /* ── Progress bar ── */
     #progress-bar {
       position: fixed;
@@ -441,6 +500,12 @@
   </style>
 </head>
 <body>
+
+<!-- EXPORT BUTTON -->
+<button id="export-btn" onclick="exportPDF()">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  Export PDF
+</button>
 
 <!-- NAVIGATION -->
 <div id="nav-prev" onclick="prevSlide()">&#8592;</div>
@@ -1182,6 +1247,32 @@ function initCatChart() {
       }
     }
   });
+}
+
+// ── EXPORT TO PDF ─────────────────────────────────────────────────
+function exportPDF() {
+  const btn = document.getElementById('export-btn');
+  btn.textContent = 'Preparing…';
+  btn.style.opacity = '1';
+
+  // Make all slides visible so print CSS can render them all
+  document.querySelectorAll('.slide').forEach(s => {
+    s.style.display = 'flex';
+    s.style.flexDirection = 'column';
+  });
+
+  setTimeout(() => {
+    window.print();
+    // Restore after print dialog closes
+    setTimeout(() => {
+      document.querySelectorAll('.slide').forEach((s, i) => {
+        s.style.display = i === current ? 'flex' : 'none';
+        if (i === current) s.style.flexDirection = 'column';
+      });
+      btn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export PDF';
+      btn.style.opacity = '';
+    }, 500);
+  }, 300);
 }
 
 // Initialize on load
